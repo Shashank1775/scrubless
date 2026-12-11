@@ -1,0 +1,8 @@
+[project]
+name = "scrubless-pipeline"
+version = "0.1.0"
+description = "GRID VALORANT data -> DuckDB -> static JSON for the Scrubless web app"
+requires-python = ">=3.14"
+dependencies = [
+    "duckdb>=2.0.1",
+]

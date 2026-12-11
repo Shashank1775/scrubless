@@ -1,0 +1,29 @@
+# Sky's The Limit 2026 hackathon data: licensed, must not be committed
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+# Decompressed copies or extracts built from the data (adjust to your project)
+*.parquet
+*.sqlite
+*.duckdb
+
+# Scrubless derived data (DuckDB, per-series CSV cache, exported JSON): never commit
+.derived/
+web/public/data/
+# Demo screenshots show match data: local only
+docs/screenshots/
+*.csv
+*.duckdb.wal
+
+# Python / Node
+.venv/
+__pycache__/
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# JetBrains: share run configurations and the DataGrip data source, keep personal state out
+.idea/*
+!.idea/runConfigurations/
+!.idea/dataSources.xml

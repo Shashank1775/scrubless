@@ -1,0 +1,142 @@
+/* Scrubless design tokens: the one place for color, type and spacing. Components keep their own CSS files.
+   Direction: a film-room light table. Quiet light page; the map is a lit slate plate; telestrator yellow
+   marks anything the coach selected or can play. Attack and defense keep fixed colors everywhere. */
+:root {
+  --fog: #e4e8ea; /* page */
+  --paper: #f5f6f6; /* panels */
+  --ink: #1c2228; /* text */
+  --ink-2: #5b6670; /* secondary text */
+  --rule: #c9d0d4; /* borders, dividers */
+  --slate: #1d2730; /* map and reel plate */
+  --paper-2: color-mix(in srgb, var(--paper) 72%, transparent); /* secondary text on the plate */
+  --plate-rule: color-mix(in srgb, var(--paper) 12%, transparent); /* dividers on the plate */
+  --floor: #34444f; /* walkable floorplan cells */
+  --floor-edge: #4e616e;
+  --att: #e0563f;
+  --def: #2c9bae;
+  --mark: #f3c33a; /* telestrator: lasso, selection, play */
+  --mark-ink: #1c2228; /* text on --mark */
+  --heat-peak: #fff3c4; /* heat is --mark with alpha for density; peaks blend toward this */
+
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif; /* numbers, headings */
+
+  --t-xs: 12px;
+  --t-sm: 14px;
+  --t-md: 16px;
+  --t-lg: 20px;
+  --t-xl: 26px;
+  --t-2xl: 34px;
+  --t-3xl: 44px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  --r-data: 2px; /* bars, chips, glyph-adjacent UI */
+  --r-panel: 10px; /* panels, plates */
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--fog);
+  color: var(--ink);
+  font: 400 var(--t-md) / 1.45 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* The slate plates (map, reel): outline buttons, telestrator-yellow primary. */
+.plate {
+  background: var(--slate);
+  color: var(--paper);
+}
+
+.plate p {
+  margin: 0;
+}
+
+.plate button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s3);
+  border: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
+  border-radius: var(--r-data);
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.plate button:hover {
+  border-color: color-mix(in srgb, var(--paper) 60%, transparent);
+}
+
+.plate .primary {
+  border-color: var(--mark);
+  background: var(--mark);
+  color: var(--mark-ink);
+  font-weight: 600;
+}
+
+.plate .primary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Key hints: an outline keycap in the surrounding text color, so it reads on the light page and the dark plates. */
+kbd {
+  padding: 0 var(--s1);
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--r-data);
+  font: inherit;
+  font-size: var(--t-xs);
+  opacity: 0.75;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
